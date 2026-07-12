@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n-title="player.title">Player Survey | Athlonex AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader">
+    <div class="loader"></div>
+  </div>
+
+  <!-- FLOATING SHAPES -->
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container"></div>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo" data-i18n="nav.logo">ATHLONEX AI</a>
+      <div class="nav-links">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="index.html#about" data-i18n="nav.about">About</a>
+        <a href="index.html#surveys" class="active" data-i18n="nav.surveys">Surveys</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+        <a href="admin.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle">🌐 हिन्दी</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+        <button class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="index.html#about" data-i18n="nav.about">About</a>
+    <a href="index.html#surveys" data-i18n="nav.surveys">Surveys</a>
+    <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    <a href="admin.html">Dashboard</a>
+  </div>
+
+  <!-- SURVEY PAGE -->
+  <div class="survey-page">
+    <div class="survey-container">
+
+      <!-- HEADER -->
+      <div class="survey-header">
+        <h1 data-i18n="player.title">Player Survey</h1>
+        <p data-i18n="player.subtitle">Help us understand the challenges athletes face in sports talent discovery</p>
+      </div>
+
+      <!-- AUTO-SAVE INDICATOR -->
+      <div class="auto-save-indicator">
+        <span class="save-dot"></span>
+        <span>Auto-saved</span>
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="progress-container">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-info">
+          <span class="progress-text">Step 1 of 4</span>
+          <div class="progress-circle">
+            <svg width="56" height="56">
+              <circle class="circle-bg" cx="28" cy="28" r="24"></circle>
+              <circle class="circle-fill" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+            </svg>
+            <span class="circle-text step-indicator">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <form class="survey-multistep" data-survey-type="player" novalidate>
+
+        <!-- STEP 1: Basic Information -->
+        <div class="form-step active">
+          <h3 data-i18n="player.basicInfo">Basic Information</h3>
+
+          <div class="question-block">
+            <label class="q-label" data-i18n="player.name">Name</label>
+            <input type="text" name="name" class="form-input" required data-i18n-placeholder="player.namePlaceholder" placeholder="Enter your full name">
+          </div>
+
+          <div class="question-block">
+            <label class="q-label" data-i18n="player.age">Age</label>
+            <input type="number" name="age" class="form-input" required min="5" max="100" data-i18n-placeholder="player.agePlaceholder" placeholder="Enter your age">
+          </div>
+
+          <div class="question-block">
+            <label class="q-label" data-i18n="player.sport">Sport</label>
+            <select name="sport" class="form-input" required data-i18n-placeholder="player.sportPlaceholder">
+              <option value="" data-i18n="player.sportPlaceholder">Select your sport</option>
+              <option value="Cricket">Cricket</option>
+              <option value="Football">Football</option>
+              <option value="Kabaddi">Kabaddi</option>
+              <option value="Hockey">Hockey</option>
+              <option value="Badminton">Badminton</option>
+              <option value="Athletics">Athletics</option>
+              <option value="Basketball">Basketball</option>
+              <option value="Volleyball">Volleyball</option>
+              <option value="Wrestling">Wrestling</option>
+              <option value="Boxing">Boxing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="question-block">
+            <label class="q-label" data-i18n="player.location">Location</label>
+            <div class="inline-group">
+              <label class="option-label">
+                <input type="radio" name="location" value="Rural" required>
+                <span class="option-text" data-i18n-option="player.rural">Rural</span>
+              </label>
+              <label class="option-label">
+                <input type="radio" name="location" value="Urban">
+                <span class="option-text" data-i18n-option="player.urban">Urban</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Questions 1-4 -->
+        <div class="form-step">
+          <h3>Survey Questions</h3>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">1</span> <span data-i18n="player.q1">Do you think talented players in your area often remain undiscovered?</span></span>
+            <div class="options-group">
+              <label class="option-label"><input type="radio" name="q1" value="Yes" required><span class="option-text" data-i18n-option="player.q1a">Yes</span></label>
+              <label class="option-label"><input type="radio" name="q1" value="No"><span class="option-text" data-i18n-option="player.q1b">No</span></label>
+              <label class="option-label"><input type="radio" name="q1" value="Maybe"><span class="option-text" data-i18n-option="player.q1c">Maybe</span></label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">2</span> <span data-i18n="player.q2">What is the biggest challenge you face in getting sports opportunities?</span></span>
+            <div class="options-group">
+              <label class="option-label"><input type="radio" name="q2" value="Lack of trials" required><span class="option-text" data-i18n-option="player.q2a">Lack of trials</span></label>
+              <label class="option-label"><input type="radio" name="q2" value="Lack of coaches"><span class="option-text" data-i18n-option="player.q2b">Lack of coaches</span></label>
+              <label class="option-label"><input type="radio" name="q2" value="Financial issues"><span class="option-text" data-i18n-option="player.q2c">Financial issues</span></label>
+              <label class="option-label"><input type="radio" name="q2" value="Distance to academies"><span class="option-text" data-i18n-option="player.q2d">Distance to academies</span></label>
+              <label class="option-label"><input type="radio" name="q2" value="Lack of information"><span class="option-text" data-i18n-option="player.q2e">Lack of information</span></label>
+              <label class="option-label"><input type="radio" name="q2" value="Other"><span class="option-text" data-i18n-option="player.q2f">Other</span></label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">3</span> <span data-i18n="player.q3">Have you ever missed a trial or tournament because of distance or cost?</span></span>
+            <div class="inline-group">
+              <label class="option-label"><input type="radio" name="q3" value="Yes" required><span class="option-text" data-i18n-option="player.q3a">Yes</span></label>
+              <label class="option-label"><input type="radio" name="q3" value="No"><span class="option-text" data-i18n-option="player.q3b">No</span></label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">4</span> <span data-i18n="player.q4">Would you use an AI platform like Athlonex AI to showcase your sports skills through videos?</span></span>
+            <div class="options-group">
+              <label class="option-label"><input type="radio" name="q4" value="Yes" required><span class="option-text" data-i18n-option="player.q4a">Yes</span></label>
+              <label class="option-label"><input type="radio" name="q4" value="No"><span class="option-text" data-i18n-option="player.q4b">No</span></label>
+              <label class="option-label"><input type="radio" name="q4" value="Maybe"><span class="option-text" data-i18n-option="player.q4c">Maybe</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Questions 5-8 -->
+        <div class="form-step">
+          <h3>Survey Questions</h3>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">5</span> <span data-i18n="player.q5">Which feature would help you the most?</span></span>
+            <div class="options-group">
+              <label class="option-label"><input type="radio" name="q5" value="AI Skill Analysis" required><span class="option-text" data-i18n-option="player.q5a">AI Skill Analysis</span></label>
+              <label class="option-label"><input type="radio" name="q5" value="Scholarship Alerts"><span class="option-text" data-i18n-option="player.q5b">Scholarship Alerts</span></label>
+              <label class="option-label"><input type="radio" name="q5" value="Tournament Updates"><span class="option-text" data-i18n-option="player.q5c">Tournament Updates</span></label>
+              <label class="option-label"><input type="radio" name="q5" value="Coach & Academy Connections"><span class="option-text" data-i18n-option="player.q5d">Coach & Academy Connections</span></label>
+              <label class="option-label"><input type="radio" name="q5" value="Digital Sports Profile"><span class="option-text" data-i18n-option="player.q5e">Digital Sports Profile</span></label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">6</span> <span data-i18n="player.q6">Do you think AI can make player selection more fair and transparent?</span></span>
+            <div class="options-group">
+              <label class="option-label"><input type="radio" name="q6" value="Yes" required><span class="option-text" data-i18n-option="player.q6a">Yes</span></label>
+              <label class="option-label"><input type="radio" name="q6" value="No"><span class="option-text" data-i18n-option="player.q6b">No</span></label>
+              <label class="option-label"><input type="radio" name="q6" value="Not Sure"><span class="option-text" data-i18n-option="player.q6c">Not Sure</span></label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">7</span> <span data-i18n="player.q7">Would you like to receive personalized training suggestions based on your performance?</span></span>
+            <div class="inline-group">
+              <label class="option-label"><input type="radio" name="q7" value="Yes" required><span class="option-text" data-i18n-option="player.q7a">Yes</span></label>
+              <label class="option-label"><input type="radio" name="q7" value="No"><span class="option-text" data-i18n-option="player.q7b">No</span></label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">8</span> <span data-i18n="player.q8">Would you recommend Athlonex AI to other athletes?</span></span>
+            <div class="options-group">
+              <label class="option-label"><input type="radio" name="q8" value="Yes" required><span class="option-text" data-i18n-option="player.q8a">Yes</span></label>
+              <label class="option-label"><input type="radio" name="q8" value="No"><span class="option-text" data-i18n-option="player.q8b">No</span></label>
+              <label class="option-label"><input type="radio" name="q8" value="Maybe"><span class="option-text" data-i18n-option="player.q8c">Maybe</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Questions 9-10 (Long Answer) -->
+        <div class="form-step">
+          <h3>Open Ended Questions</h3>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">9</span> <span data-i18n="player.q9">What feature would you most like to see in Athlonex AI?</span></span>
+            <textarea name="q9" class="form-input" rows="4" maxlength="500" data-i18n-placeholder="player.q9Placeholder" placeholder="Share your thoughts..."></textarea>
+            <div class="char-counter">0/500 characters</div>
+          </div>
+
+          <div class="question-block">
+            <span class="q-label"><span class="q-number">10</span> <span data-i18n="player.q10">Any Suggestions?</span></span>
+            <textarea name="q10" class="form-input" rows="4" maxlength="500" data-i18n-placeholder="player.q10Placeholder" placeholder="Your suggestions help us improve..."></textarea>
+            <div class="char-counter">0/500 characters</div>
+          </div>
+
+          <div style="text-align:center;margin-top:20px;color:var(--text-muted);font-size:13px;">
+            Thanks for helping us build a better sports ecosystem! 🏆
+          </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="form-nav">
+          <button type="button" class="btn btn-secondary btn-prev" data-i18n="player.prev">Previous</button>
+          <button type="button" class="btn btn-primary btn-next" data-i18n="player.next">Next</button>
+          <button type="button" class="btn btn-primary btn-submit" data-i18n="player.submit" style="display:none">Submit Survey</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo" data-i18n="nav.logo">ATHLONEX AI</div>
+          <p>AI-powered sports talent discovery platform for India.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="nav.surveys">Surveys</h4>
+          <ul>
+            <li><a href="player.html" data-i18n="home.playerCard">Player Survey</a></li>
+            <li><a href="coach.html" data-i18n="home.coachCard">Coach Survey</a></li>
+            <li><a href="referee.html" data-i18n="home.refereeCard">Referee Survey</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+            <li><a href="admin.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@athlonex.ai">info@athlonex.ai</a></li>
+            <li><a href="#">Samsung Solve for Tomorrow</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="home.footerRights">© 2026 Athlonex AI. All rights reserved. Built for Samsung Solve for Tomorrow.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
